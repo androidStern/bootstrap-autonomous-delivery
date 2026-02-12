@@ -1,0 +1,15 @@
+{
+  "smithers:roadmap:build": "bun <orchestrator-dir>/build-roadmap-json.ts",
+  "smithers:run": "bun <orchestrator-dir>/build-roadmap-json.ts && bunx smithers run <orchestrator-dir>/workflow.tsx --input '{}' --root . --allow-network",
+  "smithers:resume": "bunx smithers resume <orchestrator-dir>/workflow.tsx --allow-network",
+  "smithers:run:fullauto": "USE_CLI_AGENTS=1 CODEX_FULL_AUTO=1 bun run smithers:run",
+  "smithers:resume:fullauto": "USE_CLI_AGENTS=1 CODEX_FULL_AUTO=1 bun run smithers:resume",
+  "smithers:list": "bash <orchestrator-dir>/monitor.sh list",
+  "smithers:status": "bash <orchestrator-dir>/monitor.sh status",
+  "smithers:frames": "bash <orchestrator-dir>/monitor.sh frames",
+  "smithers:log": "bash <orchestrator-dir>/monitor.sh log",
+  "smithers:follow": "bash <orchestrator-dir>/monitor.sh follow",
+  "smithers:follow-log": "bash <orchestrator-dir>/monitor.sh follow-log",
+  "smithers:viz": "bun <orchestrator-dir>/visualizer/server.ts",
+  "smoke:agent-browser": "bash <orchestrator-dir>/agent-browser-smoke.sh"
+}

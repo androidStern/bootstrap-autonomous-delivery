@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/implementation-roadmap.v1.json",
+  "title": "Implementation Roadmap v1",
+  "type": "object",
+  "required": [
+    "version",
+    "generatedAt",
+    "sourceFile",
+    "sourceHierarchy",
+    "executionRules",
+    "epics"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceHierarchy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "executionRules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "epics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/epic"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "reference": {
+      "type": "object",
+      "required": ["label", "path"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "traceability": {
+      "type": "object",
+      "required": ["stories", "frs", "enabler"],
+      "properties": {
+        "stories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "frs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabler": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "executionHints": {
+      "type": "object",
+      "required": ["requiresAgentBrowserSmoke", "qualityProfile"],
+      "properties": {
+        "requiresAgentBrowserSmoke": {
+          "type": "boolean"
+        },
+        "qualityProfile": {
+          "type": "string",
+          "enum": ["core", "ui"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "subtask": {
+      "type": "object",
+      "required": [
+        "id",
+        "epicId",
+        "title",
+        "dependsOn",
+        "references",
+        "acceptanceCriteria",
+        "requiredTests",
+        "traceability",
+        "executionHints",
+        "failureModes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E\\d+\\.\\d+$"
+        },
+        "epicId": {
+          "type": "string",
+          "pattern": "^E\\d+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E\\d+\\.\\d+$"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/reference"
+          }
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requiredTests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "traceability": {
+          "$ref": "#/definitions/traceability"
+        },
+        "executionHints": {
+          "$ref": "#/definitions/executionHints"
+        },
+        "failureModes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "epic": {
+      "type": "object",
+      "required": ["id", "title", "dependsOn", "subtasks"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E\\d+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^E\\d+$"
+          }
+        },
+        "subtasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/subtask"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+display_name: Bootstrap Autonomous Delivery
+short_description: Scaffold and lock planning docs, ADRs, roadmap JSON, and autonomous orchestration gates.
+default_prompt: |
+  Set up the autonomous delivery system in this repository.
+  Use this flow:
+  1) inventory existing planning artifacts,
+  2) acquire and lock missing docs,
+  3) scaffold ADR + traceability,
+  4) generate roadmap JSON,
+  5) wire orchestration with quality/review/smoke/commit gates.

@@ -1,0 +1,101 @@
+:root {
+  --agentprism-background: 14% 0.024 258;
+  --agentprism-foreground: 95% 0.008 258;
+  --agentprism-primary: 92% 0.014 255;
+  --agentprism-primary-foreground: 14% 0.024 258;
+  --agentprism-secondary: 24% 0.034 257;
+  --agentprism-secondary-foreground: 74% 0.022 258;
+  --agentprism-muted: 18% 0.025 258;
+  --agentprism-muted-foreground: 71% 0.022 261;
+  --agentprism-accent: 26% 0.045 244;
+  --agentprism-accent-foreground: 92% 0.012 252;
+
+  --agentprism-brand: 78.9% 0.154 211.53;
+  --agentprism-brand-foreground: 14% 0.024 258;
+  --agentprism-brand-secondary: 82.8% 0.189 84.429;
+  --agentprism-brand-secondary-foreground: 14% 0.024 258;
+
+  --agentprism-border: 31% 0.041 258;
+  --agentprism-border-subtle: 24% 0.032 258;
+  --agentprism-border-strong: 46% 0.054 250;
+  --agentprism-border-inverse: 88% 0.01 258;
+
+  --agentprism-success: 76.5% 0.177 163.223;
+  --agentprism-success-muted: 23% 0.058 166;
+  --agentprism-success-muted-foreground: 84.5% 0.143 164.978;
+
+  --agentprism-error: 70.4% 0.191 22.216;
+  --agentprism-error-muted: 25.8% 0.092 26.042;
+  --agentprism-error-muted-foreground: 80.8% 0.114 19.571;
+
+  --agentprism-warning: 82.8% 0.189 84.429;
+  --agentprism-warning-muted: 27.2% 0.072 54;
+  --agentprism-warning-muted-foreground: 90.5% 0.182 98.111;
+
+  --agentprism-pending: 74.6% 0.16 232.661;
+  --agentprism-pending-muted: 24% 0.07 240;
+  --agentprism-pending-muted-foreground: 82.8% 0.111 230.318;
+
+  --agentprism-code-string: 80.8% 0.114 19.571;
+  --agentprism-code-number: 78.5% 0.115 274.713;
+  --agentprism-code-key: 82.8% 0.111 230.318;
+  --agentprism-code-base: 71% 0.022 261;
+
+  --agentprism-badge-default: 19% 0.026 258;
+  --agentprism-badge-default-foreground: 74% 0.022 258;
+
+  --agentprism-avatar-llm: 74% 0.238 322.16;
+  --agentprism-badge-llm: 26% 0.12 322;
+  --agentprism-badge-llm-foreground: 83.3% 0.145 321.434;
+  --agentprism-timeline-llm: 66.7% 0.295 322.15;
+
+  --agentprism-avatar-agent: 74.6% 0.16 232.661;
+  --agentprism-badge-agent: 24% 0.07 236;
+  --agentprism-badge-agent-foreground: 82.8% 0.111 230.318;
+  --agentprism-timeline-agent: 70.7% 0.165 254.624;
+
+  --agentprism-avatar-tool: 83.7% 0.128 66.29;
+  --agentprism-badge-tool: 27% 0.08 40;
+  --agentprism-badge-tool-foreground: 83.7% 0.128 66.29;
+  --agentprism-timeline-tool: 75% 0.183 55.934;
+
+  --agentprism-avatar-chain: 77.7% 0.152 181.912;
+  --agentprism-badge-chain: 23% 0.05 185;
+  --agentprism-badge-chain-foreground: 85.5% 0.138 181.071;
+  --agentprism-timeline-chain: 70.4% 0.14 182.503;
+
+  --agentprism-avatar-retrieval: 78.9% 0.154 211.53;
+  --agentprism-badge-retrieval: 24% 0.06 214;
+  --agentprism-badge-retrieval-foreground: 86.5% 0.127 207.078;
+  --agentprism-timeline-retrieval: 71.5% 0.143 215.221;
+
+  --agentprism-avatar-embedding: 76.5% 0.177 163.223;
+  --agentprism-badge-embedding: 23% 0.06 166;
+  --agentprism-badge-embedding-foreground: 84.5% 0.143 164.978;
+  --agentprism-timeline-embedding: 69.6% 0.17 162.48;
+
+  --agentprism-avatar-guardrail: 70.4% 0.191 22.216;
+  --agentprism-badge-guardrail: 25.8% 0.092 26.042;
+  --agentprism-badge-guardrail-foreground: 80.8% 0.114 19.571;
+  --agentprism-timeline-guardrail: 63.7% 0.237 25.331;
+
+  --agentprism-avatar-create-agent: 70.2% 0.183 293.541;
+  --agentprism-badge-create-agent: 24% 0.09 291;
+  --agentprism-badge-create-agent-foreground: 81.1% 0.111 293.571;
+  --agentprism-timeline-create-agent: 60.6% 0.25 292.717;
+
+  --agentprism-avatar-span: 67.3% 0.182 276.935;
+  --agentprism-badge-span: 23% 0.08 277;
+  --agentprism-badge-span-foreground: 78.5% 0.115 274.713;
+  --agentprism-timeline-span: 58.5% 0.233 277.117;
+
+  --agentprism-avatar-event: 72.3% 0.219 149.579;
+  --agentprism-badge-event: 24% 0.07 152;
+  --agentprism-badge-event-foreground: 87.1% 0.15 154.449;
+  --agentprism-timeline-event: 62.7% 0.194 149.214;
+
+  --agentprism-avatar-unknown: 70.7% 0.022 261.325;
+  --agentprism-badge-unknown: 19% 0.026 258;
+  --agentprism-badge-unknown-foreground: 87.2% 0.01 258.338;
+  --agentprism-timeline-unknown: 55.1% 0.027 264.364;
+}

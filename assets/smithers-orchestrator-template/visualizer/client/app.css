@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(120% 90% at 10% -10%, #1a2b43 0%, transparent 52%),
+    radial-gradient(100% 70% at 95% -30%, #4d1f52 0%, transparent 55%),
+    linear-gradient(180deg, #060910 0%, #080d17 40%, #0a1120 100%);
+  color: #e7edf8;
+  font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.visualizer-page {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.visualizer-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #1d2a40;
+  background: linear-gradient(90deg, rgb(9 13 22 / 92%) 0%, rgb(11 18 31 / 94%) 100%);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+  padding: 14px 18px;
+}
+
+.visualizer-title-wrap h1 {
+  margin: 0;
+  color: #f4f8ff;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.visualizer-title-wrap p {
+  margin: 5px 0 0;
+  color: #9aaac5;
+  font-size: 13px;
+}
+
+.visualizer-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visualizer-controls label {
+  color: #9aaac5;
+  font-size: 13px;
+}
+
+.visualizer-controls select {
+  min-width: 380px;
+  max-width: 620px;
+  border: 1px solid #2b3d5a;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #0f1728 0%, #0a1221 100%);
+  color: #e7edf8;
+  box-shadow: inset 0 1px 0 rgb(185 212 255 / 10%);
+  padding: 9px 12px;
+  font: inherit;
+}
+
+.visualizer-controls select:focus {
+  border-color: #5ea4ff;
+  outline: 2px solid rgb(94 164 255 / 22%);
+  outline-offset: 1px;
+}
+
+.visualizer-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid #1d2a40;
+  background: rgb(8 13 24 / 84%);
+  padding: 10px 18px;
+  color: #b7c3da;
+  font-size: 13px;
+}
+
+.visualizer-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.filter-chip {
+  border: 1px solid #2b3d5a;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0f1728 0%, #0a1221 100%);
+  color: #9cb0d2;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+
+.filter-chip:hover {
+  border-color: #4f6fa1;
+  color: #d5e5ff;
+}
+
+.filter-chip--on {
+  border-color: #5ea4ff;
+  background: linear-gradient(180deg, #16335f 0%, #102546 100%);
+  box-shadow: inset 0 1px 0 rgb(167 205 255 / 20%);
+  color: #dff0ff;
+}
+
+.phase-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #1d2a40;
+  background: rgb(6 11 20 / 88%);
+  padding: 8px 18px;
+}
+
+.phase-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  padding: 4px 10px;
+}
+
+.phase-chip small {
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.phase-chip--idle {
+  border-color: #2d3a4f;
+  background: #101827;
+  color: #8ea2c4;
+}
+
+.phase-chip--idle small {
+  background: #1c2738;
+  color: #9db2d4;
+}
+
+.phase-chip--running {
+  border-color: rgb(89 153 255 / 52%);
+  background: rgb(25 47 84 / 88%);
+  box-shadow: inset 0 1px 0 rgb(171 213 255 / 25%);
+  color: #c9e6ff;
+}
+
+.phase-chip--running small {
+  background: rgb(61 112 183 / 50%);
+  color: #e3f3ff;
+}
+
+.phase-chip--done {
+  border-color: rgb(56 199 140 / 42%);
+  background: rgb(19 58 44 / 80%);
+  color: #8ff6bf;
+}
+
+.phase-chip--done small {
+  background: rgb(42 123 92 / 48%);
+  color: #c8ffe2;
+}
+
+.phase-chip--warning {
+  border-color: rgb(245 176 66 / 54%);
+  background: rgb(63 43 18 / 85%);
+  color: #ffd48f;
+}
+
+.phase-chip--warning small {
+  background: rgb(126 86 24 / 44%);
+  color: #ffe6b8;
+}
+
+.phase-chip--error {
+  border-color: rgb(255 99 112 / 52%);
+  background: rgb(72 24 31 / 86%);
+  color: #ffb9c0;
+}
+
+.phase-chip--error small {
+  background: rgb(135 49 57 / 42%);
+  color: #ffd6db;
+}
+
+.run-status {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 2px 10px;
+}
+
+.run-status--ok {
+  border-color: rgb(52 199 140 / 44%);
+  background: rgb(21 58 43 / 75%);
+  color: #86ffbe;
+}
+
+.run-status--pending {
+  border-color: rgb(87 151 255 / 46%);
+  background: rgb(27 43 78 / 78%);
+  color: #95c8ff;
+}
+
+.run-status--warn {
+  border-color: rgb(245 176 66 / 50%);
+  background: rgb(66 43 17 / 80%);
+  color: #ffd289;
+}
+
+.run-status--error {
+  border-color: rgb(255 99 112 / 52%);
+  background: rgb(75 24 31 / 82%);
+  color: #ffb2ba;
+}
+
+.visualizer-error {
+  margin: 12px 18px 0;
+  border: 1px solid #ad4850;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #361821 0%, #2a1117 100%);
+  color: #ffadb7;
+  padding: 12px 14px;
+}
+
+.visualizer-placeholder {
+  margin: 24px 18px;
+  border: 1px dashed #40567c;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0f182a 0%, #0b1221 100%);
+  color: #9aaac5;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.smithers-span-pending {
+  position: relative;
+}
+
+.smithers-span-pending::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  bottom: 3px;
+  border: 1px solid rgb(83 190 255 / 20%);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.smithers-span-pending-selected::after {
+  border-color: rgb(83 190 255 / 55%);
+  box-shadow:
+    0 0 0 1px rgb(83 190 255 / 24%),
+    0 0 18px rgb(31 128 255 / 40%);
+  animation: smithers-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes smithers-pulse {
+  from {
+    box-shadow:
+      0 0 0 1px rgb(83 190 255 / 18%),
+      0 0 8px rgb(31 128 255 / 26%);
+  }
+  to {
+    box-shadow:
+      0 0 0 1px rgb(83 190 255 / 40%),
+      0 0 20px rgb(31 128 255 / 52%);
+  }
+}
+
+@media (max-width: 860px) {
+  .visualizer-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .visualizer-controls select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .visualizer-filter-controls {
+    margin-left: 0;
+  }
+}
